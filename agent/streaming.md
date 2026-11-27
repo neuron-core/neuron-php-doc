@@ -477,9 +477,75 @@ MyAgent::make()
     ->stream(new UserMessage('Hi'));
 ```
 
+### IQ-Stream
+
+[IQ-Stream](https://iq-stream.dev/) is a streaming server built for one job: carrying the tokens of an LLM answer from your application backend to your users’ browsers, in real time. It doesn't have any limit on the number of messages, so it's the perfect fit for streaming the agent response.
+
+To use IQ-Stream you need to install the PHP client library:
+
+```shellscript
+composer require neuron-core/iq-stream-php
+```
+
+#### Mint a ticket
+
+In the request that starts the chat, make a ticket and send it to the page. Start the agent from there, for example in a queued job, and give it the stream's id:
+
+```php
+use IQStream\IQClient;
+use NeuronAI\Workflow\Streaming\Channel\IQStreamChannel;
+
+$iq = IQClient::fromEnvironment();
+
+// The endpoint: a new stream, the job that publishes to it, and the ticket the browser subscribes with.
+$ticket = $iq->ticket();
+
+dispatch(new RunAgent($threadId, $message, $ticket->streamId->value));
+
+// Return the ticket for the browser to connect
+return $ticket;
+```
+
+#### Stream the agent response
+
+Inside the background job, with the client from the container and `$this->streamId` from the dispatch:
+
+```php
+class RunAgentJob
+{
+    public function __construct(
+        protected string $threadId,
+        protected string $message,
+        protected string $streamId
+    ){}
+    
+    public function handle(IQClient $iq)
+    {
+        MyAgent::make(workflowId: $this->threadId)
+            ->setStreamAdapter(
+                fn (): => new AGUIAdapter()
+            )
+            ->setChannel(
+                fn () => new IQStreamChannel($iq, $this->streamId)
+            )
+            ->chat(new UserMessage($this->message), stream: true);
+    }
+}
+```
+
+{% hint style="warning" %}
+Use **`/neuron-streaming`** skill or framework specific skills **`/neuron-laravel-integration`** , **`/neuron-symfony-integration`** to give your agent accurate instructions for configuring `IQStreamChannel` in your agent.
+{% endhint %}
+
 ### Pusher
 
 You can stream the Agent output to the frontend via Pusher, or Pusher compatible servers.
+
+To use Pusher you need to instanll the client library:
+
+```shellscript
+composer require pusher/pusher-php-server
+```
 
 ```php
 use NeuronAI\Agent\Adapter\AgentChunkAdapter;
