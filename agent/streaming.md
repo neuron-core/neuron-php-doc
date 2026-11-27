@@ -521,7 +521,8 @@ class RunAgentJob
     
     public function handle(IQClient $iq)
     {
-        MyAgent::make(workflowId: $this->threadId)
+        MyAgent::make()
+            ->setThreadId($this->threadId)
             ->setStreamAdapter(
                 fn (): => new AGUIAdapter()
             )
