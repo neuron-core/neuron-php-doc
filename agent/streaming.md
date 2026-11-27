@@ -500,7 +500,7 @@ $iq = IQClient::fromEnvironment();
 // The endpoint: a new stream, the job that publishes to it, and the ticket the browser subscribes with.
 $ticket = $iq->ticket();
 
-dispatch(new RunAgent($threadId, $message, $ticket->streamId->value));
+dispatch(new RunAgentJob($threadId, $message, $ticket->streamId->value));
 
 // Return the ticket for the browser to connect
 return $ticket;
