@@ -367,7 +367,7 @@ You can always get inspiration by the built-in implementations.
 
 ## Streaming Channels
 
-As agents become more interactive and capable, application developers are increasingly forced to run them outside the HTTP request lifecycle because of its timeout limits, which leaves the streamed output with no way to reach the UI. Channels deliver the streamed output of Agents and Workflows to the user interface through external broadcast systems such as [Pusher](https://pusher.com/), websockets, a Redis queue, or whatever your application already uses.
+As agents become more interactive and capable, application developers are increasingly forced to run them outside the HTTP request lifecycle because of its timeout limits, which leaves the streamed output with no way to reach the UI. Channels deliver the streamed output of Agents and Workflows to the user interface through external broadcast systems such as [IQ-Stream](https://iq-stream.dev/), Pusher, websockets, Redis, or similar.
 
 ### The problem it solves
 
