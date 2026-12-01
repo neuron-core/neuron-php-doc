@@ -524,7 +524,7 @@ class RunAgentJob
         MyAgent::make()
             ->setThreadId($this->threadId)
             ->setStreamAdapter(
-                fn (): => new AGUIAdapter()
+                fn (): => new AGUIAdapter($this->threadId)
             )
             ->setChannel(
                 fn () => new IQStreamChannel($iq, $this->streamId)
