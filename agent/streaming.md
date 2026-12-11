@@ -484,7 +484,7 @@ MyAgent::make()
 To use IQ-Stream you need to install the PHP client library:
 
 ```shellscript
-composer require neuron-core/iq-stream-php
+composer require iq-stream/iq-stream-php
 ```
 
 #### Mint a ticket
