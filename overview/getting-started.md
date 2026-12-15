@@ -18,26 +18,20 @@ metaLinks:
 Copy & paste this initial prompt to tell your conding agent how to install and configure Neuron AI in your project.
 
 ```
-You are going to set up Neuron AI, a PHP framework for building agentic applications, 
-in this project, and you must follow three steps in order. 
+You are going to set up Neuron AI, a PHP framework for building agentic applications, in this project, and you must follow three steps in order.
 
-- First: install the framework: check composer.json, and if neuron-core/neuron-ai is not 
-already required, run `composer require neuron-core/neuron-ai`;
+- First: install the framework: check composer.json, and if `neuron-core/neuron-ai` is not already required, run `composer require neuron-core/neuron-ai`;
 
-- Second: install the agent skills that ship 
-with the package by running `npx skills add ./vendor/neuron-core/neuron-ai/skills -y` from 
-the project root. The skills are symlinked, so they stay current whenever Neuron is 
-updated through Composer. From then on, load the relevant skill before you write any Neuron 
-code instead of relying on what you remember about the framework, because your memory may 
-describe an older version;
+- Second: install the agent skills that ship with the package. Use the first of these three ways that applies, and only that one, or you get every skill twice:
+  - If the project uses Symfony AI Mate (`mate/extensions.php` exists), Mate installs the skills as `mate-neuron-*` on every Composer install or update. Run `vendor/bin/mate discover` if they are missing;
+  - If the project uses Laravel Boost (`boost.json` exists), add `neuron-core/neuron-ai` to the `packages` list in `boost.json` and run `php artisan boost:update`. Add `@php artisan boost:update --ansi` to `post-update-cmd` if it is not there. If `php artisan boost:list-skills` lists no `neuron-*` skill, use the next way instead;
+  - Otherwise run `npx --yes skills add ./vendor/neuron-core/neuron-ai/skills -y -a <agent>`, where `<agent>` is your own skills agent id (e.g. claude-code, codex, cursor). Add the same command, with the -a flag, to `post-update-cmd`.
 
-- Third: work out what kind of app this is. Look at composer.json 
-and the project structure to tell whether it is a Laravel app or a Symfony app, then 
-activate the matching skill: neuron-laravel-integration or neuron-symfony-integration. 
-If Neuron is already part of the app go through the skill's foundations checklist 
-item by item. Report what differs from the recommended setup;
+  From then on, load the relevant skill before you write any Neuron code instead of relying on what you remember about the framework;
 
-Finish with a short summary of what you installed and what you found.
+- Third: work out what kind of app this is. Look at composer.json and the project structure to see whether it is an application based on Laravel, Symfony, or another framework, then activate the matching skill: `neuron-laravel-integration` or `neuron-symfony-integration` (with a `mate-` prefix if Mate installed them). If Neuron is already part of the app go through the skill's foundations checklist item by item. Report what differs from the recommended setup;
+
+If Neuron is not in the app yet, follow the same checklist to do the first setup. If the app uses neither framework, start from a plain PHP agent using the neuron-agent skill. Finish with a short summary of what you installed and what you found.
 ```
 
 ### Install
