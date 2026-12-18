@@ -39,7 +39,7 @@ class MyAgent extends Agent
     /**
      * Durable chat history
      */
-    protected function chatHisotry(): ChatHistoryInterface
+    protected function chatHistory(): ChatHistoryInterface
     {
         return new FileChatHistory(
             directory: '/path-to-filesystem',

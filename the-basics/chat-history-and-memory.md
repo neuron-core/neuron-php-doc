@@ -266,7 +266,7 @@ class MyAgent extends Agent
 }
 ```
 
-### EloquentChatHisotry
+### EloquentChatHistory
 
 You should create your own Eloquent model and pass the class string as the constructor argument. The model can have custom relations, scopes, attributes, etc. but the basic structure must be based on this migration script:
 
@@ -354,12 +354,12 @@ class MyChatHistory extends AbstractChatHistory
      */
     public function setMessages(array $messages): ChatHistoryInterface
     {
-        // Store all messages at once every time the hisotry is updated
+        // Store all messages at once every time the history is updated
     }
 
     protected function clear(): ChatHistoryInterface
     {
-        // Empty the hisotry
+        // Empty the history
     }
 
     protected function onNewMessage(Message $message): void
