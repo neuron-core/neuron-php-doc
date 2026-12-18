@@ -59,9 +59,9 @@ class MyAgent extends Agent
 }
 ```
 
-The framework will manage the entire approval flow automatically. You only have to take care of the User Interface. But before dive deeper into this process let's see how you can define approval policies for your tools.
+The framework will manage the entire approval flow automatically. You only have to take care of the User Interface. But before we dive deeper into this process let's see how you can define approval policies for your tools.
 
-Just override the `approvalPolicy()` method on the Tool class to determine whether the tool shuold be gated for approval. The method will receive the inputs the model want to use to call the tool. Returning a string counts as true and doubles as the approval request reason.
+Just override the `approvalPolicy()` method on the Tool class to determine whether the tool should be gated for approval. The method will receive the inputs the model want to use to call the tool. Returning a string counts as true and doubles as the approval request reason.
 
 ```php
 class BuyTicketTool extends Tool

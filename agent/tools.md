@@ -342,7 +342,7 @@ For single-block outputs you can use the shortcut constructors: `ToolOutput::tex
 
 Neuron provides you with full support for the human in the loop patterns including tool approval. The framework intercepts the tool call and pause, waiting for the user's final decision.&#x20;
 
-Just override the `approvalPolicy()` method on the Tool class to determine whether the tool shuold be gated for approval. The method will receive the inputs the model want to use to call the tool. Returning a string counts as true and doubles as the approval request reason.
+Just override the `approvalPolicy()` method on the Tool class to determine whether the tool should be gated for approval. The method will receive the inputs the model want to use to call the tool. Returning a string counts as true and doubles as the approval request reason.
 
 ```php
 class BuyTicketTool extends Tool
